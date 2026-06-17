@@ -13,7 +13,7 @@
                               radial-gradient(circle at 85% 30%, rgba(255, 102, 178, 0.08) 0%, transparent 50%);
         }
 
-        /* --- SPLASH SCREEN ANIMATIONS --- */
+        /* --- SPLASH SCREEN --- */
         #splash-screen {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             background-color: #000; display: flex; justify-content: center; align-items: center;
@@ -37,7 +37,7 @@
             to { text-shadow: 0 0 20px #fff, 0 0 30px #00a2ff, 0 0 50px #00a2ff; box-shadow: 0 0 40px #00a2ff, inset 0 0 30px #00a2ff; border-color: #00a2ff; }
         }
 
-        /* --- INPUTS & BUTTONS --- */
+        /* --- UI ELEMENTS --- */
         .container { display: none; width: 100%; max-width: 380px; padding: 30px 20px; box-sizing: border-box; margin: auto; text-align: center; }
         input { width: 100%; padding: 16px; margin-bottom: 15px; background-color: rgba(26, 26, 26, 0.8); border: 1px solid #333; color: #fff; border-radius: 12px; font-size: 15px; box-sizing: border-box; transition: 0.3s; }
         input:focus { outline: none; border-color: #00a2ff; box-shadow: 0 0 15px rgba(0, 162, 255, 0.3); }
@@ -46,18 +46,16 @@
         .btn-primary { background: linear-gradient(45deg, #007bff, #00a2ff); color: white; }
         .btn-outline { background: transparent; color: #00a2ff; border: 2px solid #00a2ff; }
         .btn-host { background: transparent; color: #ff66b2; font-size: 13px; margin-top: 20px; text-decoration: underline; }
-        
         .btn-accept { background: rgba(40, 167, 69, 0.2); color: #28a745; border: 1px solid #28a745; padding: 10px; border-radius: 6px; flex: 1; margin-right:5px; }
         .btn-reject { background: rgba(220, 53, 69, 0.2); color: #dc3545; border: 1px solid #dc3545; padding: 10px; border-radius: 6px; flex: 1; margin-left:5px;}
 
         .error-msg { color: #ff4d4d; font-size: 14px; font-weight: bold; margin-bottom: 15px; display: none; }
         .success-gold { color: #FFD700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); font-weight: bold; font-size: 16px; margin-bottom: 15px; display: none; }
 
-        /* --- APP INTERFACE --- */
+        /* --- APP VIEWS --- */
         .app-view { display: none; flex-direction: column; height: 100%; width: 100%; }
         .app-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: rgba(10,10,10,0.9); border-bottom: 1px solid #222; }
         .btn-logout { background: transparent; color: #ff4d4d; border: 1px solid #ff4d4d; padding: 8px 12px; border-radius: 6px; font-size: 12px; width: auto; margin: 0; }
-        
         .content-area { flex: 1; overflow-y: auto; padding: 20px; padding-bottom: 80px; }
         .tab-content { display: none; } .tab-active { display: block; animation: fadeIn 0.4s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
@@ -72,8 +70,6 @@
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; }
         .list-item { background: #0a0a0a; border-left: 3px solid #00a2ff; padding: 15px; margin-bottom: 10px; border-radius: 8px; font-size: 14px; word-break: break-all; }
         .list-item-host { border-left-color: #ff66b2; }
-        
-        /* The Golden Request Box Style */
         .gold-order { border: 1px solid #FFD700; border-left: 4px solid #FFD700; background: rgba(255, 215, 0, 0.05); }
 
         /* --- MODAL --- */
@@ -83,13 +79,11 @@
 </head>
 <body>
 
-    <!-- SPLASH SCREEN (Click anywhere to skip instantly) -->
     <div id="splash-screen" onclick="forceSkipSplash()">
         <div class="logo-circle">AIZAIN</div>
         <div style="position: absolute; bottom: 30px; font-size: 12px; color: #444; letter-spacing: 1px;">Click anywhere to skip</div>
     </div>
 
-    <!-- USER LOGIN -->
     <div id="auth-user" class="container">
         <div style="font-size: 26px; font-weight: 900; margin-bottom: 30px; color: #00a2ff; letter-spacing: 2px;">AIZAIN</div>
         <h2 style="margin-top:0;">User Login</h2>
@@ -101,7 +95,6 @@
         <button class="btn-host" onclick="switchScreen('auth-host')">Access Host Panel</button>
     </div>
 
-    <!-- HOST LOGIN -->
     <div id="auth-host" class="container">
         <div style="font-size: 26px; font-weight: 900; margin-bottom: 30px; color: #ff66b2; letter-spacing: 2px;">HOST PORTAL</div>
         <div id="error-host" class="error-msg"></div>
@@ -111,7 +104,6 @@
         <button class="btn-host" style="color:#00a2ff;" onclick="switchScreen('auth-user')">Back to User Login</button>
     </div>
 
-    <!-- USER APP PANEL -->
     <div id="app-user" class="app-view">
         <div class="app-header">
             <div style="color:#00a2ff; font-weight:900; letter-spacing: 1px;">AIZAIN</div>
@@ -119,7 +111,6 @@
         </div>
         <div class="content-area">
             
-            <!-- COUPON SYSTEM -->
             <div id="user-tab-coupons" class="tab-content tab-active">
                 <h2 style="color: #00a2ff;">Coupons</h2>
                 <div class="card" style="text-align: center;">
@@ -130,7 +121,6 @@
                     <div id="coupon-error" class="error-msg" style="margin-top: 10px;">Invalid or Expired Code.</div>
                     <div id="coupon-success-text" class="success-gold" style="margin-top: 10px;">★ Coupon Successfully Verified ★</div>
                     
-                    <!-- Appears when code is verified -->
                     <div id="coupon-action-box" style="display: none; margin-top: 20px; padding-top: 20px; border-top: 1px dashed #444;">
                         <p style="font-size: 13px; color: #aaa; margin-bottom:10px;">Enter the username to receive this boost:</p>
                         <input type="text" id="coupon-target" placeholder="@username">
@@ -139,7 +129,6 @@
                 </div>
             </div>
 
-            <!-- REQUESTS SYSTEM -->
             <div id="user-tab-requests" class="tab-content">
                 <h2 style="color: #00a2ff;">Boost Requests</h2>
                 <div class="card">
@@ -166,14 +155,12 @@
                 </div>
             </div>
 
-            <!-- NOTIFICATIONS ACTIVITY -->
             <div id="user-tab-notifs" class="tab-content">
                 <h2 style="color: #00a2ff;">Activity & Notifications</h2>
                 <div id="user-activity-list"></div>
             </div>
         </div>
 
-        <!-- USER BOTTOM NAV -->
         <div class="bottom-nav">
             <div class="nav-item nav-active" id="nav-u-coupons" onclick="switchUserTab('coupons')"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4M4 10v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4H4z"></path></svg><span class="nav-text">Coupons</span></div>
             <div class="nav-item" id="nav-u-requests" onclick="switchUserTab('requests')"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path></svg><span class="nav-text">Requests</span></div>
@@ -181,7 +168,6 @@
         </div>
     </div>
 
-    <!-- 5. HOST APP PANEL -->
     <div id="app-host" class="app-view">
         <div class="app-header" style="border-bottom: 1px solid #ff66b2;">
             <div style="color:#ff66b2; font-weight:900; letter-spacing: 1px;">HOST PORTAL</div>
@@ -209,7 +195,6 @@
             </div>
         </div>
 
-        <!-- HOST BOTTOM NAV -->
         <div class="bottom-nav">
             <div class="nav-item nav-active-host" id="nav-h-logins" onclick="switchHostTab('logins')"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span class="nav-text">Logins</span></div>
             <div class="nav-item" id="nav-h-coupons" onclick="switchHostTab('coupons')"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4M4 10v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4H4z"></path></svg><span class="nav-text">Coupons</span></div>
@@ -217,7 +202,6 @@
         </div>
     </div>
 
-    <!-- TARGET USERNAME MODAL FOR REGULAR REQUESTS -->
     <div id="username-modal">
         <div class="modal-box">
             <h3 style="margin-top:0; color:#00a2ff;" id="modal-title">Enter Target</h3>
@@ -228,32 +212,21 @@
         </div>
     </div>
 
-    <!-- LIVE-SYNC JAVASCRIPT ENGINE -->
     <script>
-        // -------------------------------------------------------------
-        // LIVE SYNC DATABASE: ALWAYS FETCHES FRESH DATA ON EVERY CLICK
-        // -------------------------------------------------------------
-        function getDB(key) {
-            try { return JSON.parse(localStorage.getItem(key)) || []; }
-            catch(e) { return window[key] || []; }
-        }
-        function setDB(key, val) {
-            window[key] = val; // RAM Backup
-            try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {}
-        }
+        // --- REAL PERMANENT STORAGE ---
+        function getDB(key) { return JSON.parse(localStorage.getItem(key)) || []; }
+        function setDB(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
         
         let currentUser = "";
         let selectedPackage = "";
         let pendingValidCoupon = "";
 
-        // SPLASH SCREEN SKIP
         function forceSkipSplash() {
             document.getElementById('splash-screen').style.display = 'none';
             document.getElementById('auth-user').style.display = 'block';
         }
         setTimeout(() => { forceSkipSplash(); }, 2500);
 
-        // NAVIGATION
         function switchScreen(id) {
             document.querySelectorAll('.container, .app-view').forEach(el => el.style.display = 'none');
             document.getElementById(id).style.display = id.includes('app') ? 'flex' : 'block';
@@ -261,11 +234,7 @@
         }
 
         function logOut() { currentUser = ""; switchScreen('auth-user'); }
-        
-        function showErr(id, msg) { 
-            let el = document.getElementById(id); el.innerText = msg; el.style.display = 'block'; 
-            setTimeout(() => el.style.display = 'none', 3000); 
-        }
+        function showErr(id, msg) { let el = document.getElementById(id); el.innerText = msg; el.style.display = 'block'; setTimeout(() => el.style.display = 'none', 3000); }
 
         function addNotification(user, msg) { 
             let notifs = getDB('aizain_notifs');
@@ -319,13 +288,11 @@
             let notifs = getDB('aizain_notifs');
             let myNotifs = notifs.filter(n => n.user === currentUser);
             let html = "";
-            myNotifs.forEach(n => {
-                html = `<div class="list-item"><span style="font-size:11px; color:#aaa;">${n.time}</span><br>${n.msg}</div>` + html;
-            });
+            myNotifs.forEach(n => { html = `<div class="list-item"><span style="font-size:11px; color:#aaa;">${n.time}</span><br>${n.msg}</div>` + html; });
             document.getElementById('user-activity-list').innerHTML = html || "<div class='card'><p style='color:#aaa;'>No activity to show.</p></div>";
         }
 
-        // --- THE GOLDEN COUPON FLOW ---
+        // --- COUPON SYSTEM ---
         function verifyCoupon() {
             let code = document.getElementById('coupon-input').value.trim();
             document.getElementById('coupon-error').style.display = 'none';
@@ -336,11 +303,10 @@
             if (coupons.includes(code)) {
                 pendingValidCoupon = code;
                 
-                // Immediately delete from Database so it can never be used again
+                // Instantly delete from Database so it can never be used again
                 coupons.splice(coupons.indexOf(code), 1);
                 setDB('aizain_coupons', coupons);
 
-                // Show Success & Target UI
                 document.getElementById('coupon-success-text').style.display = 'block';
                 document.getElementById('coupon-action-box').style.display = 'block';
                 document.getElementById('btn-verify-coupon').style.display = 'none';
@@ -354,16 +320,12 @@
             let target = document.getElementById('coupon-target').value.trim();
             if(!target) return alert("You must enter a target username!");
 
-            // Send Golden Order to Host Database
             let reqs = getDB('aizain_reqs');
             reqs.push({ client: currentUser, package: "Coupon Code: " + pendingValidCoupon, target: target, time: new Date().toLocaleTimeString(), type: "Golden", status: "Pending" });
             setDB('aizain_reqs', reqs);
             
-            // Send Notification to User
             addNotification(currentUser, `You sent a <strong style="color:#FFD700">Golden Coupon</strong> order for ${target}.`);
-            
-            alert("Order Sent Successfully!");
-            resetCouponUI(); 
+            alert("Order Sent Successfully!"); resetCouponUI(); 
         }
 
         function resetCouponUI() {
@@ -390,7 +352,7 @@
             closeModal(); alert("Success! Order sent to Host Panel.");
         }
 
-        // --- HOST PANEL LOGIC ---
+        // --- HOST PANEL ---
         function loginHost() {
             let u = document.getElementById('host-user').value.trim(); let p = document.getElementById('host-pass').value.trim();
             if (u === 'Aizain' && p === 'Aizain123@') { refreshHostData(); switchScreen('app-host'); } else { showErr('error-host', 'Invalid Host Credentials!'); }
@@ -407,21 +369,14 @@
         function addHostCoupon() {
             let code = document.getElementById('new-coupon').value.trim();
             let coupons = getDB('aizain_coupons');
-            if(code && !coupons.includes(code)) { 
-                coupons.push(code); 
-                setDB('aizain_coupons', coupons);
-                document.getElementById('new-coupon').value = ""; 
-                refreshHostData(); 
-            }
+            if(code && !coupons.includes(code)) { coupons.push(code); setDB('aizain_coupons', coupons); document.getElementById('new-coupon').value = ""; refreshHostData(); }
         }
 
-        // HOST: ACCEPT / REJECT
         function updateOrder(index, newStatus) {
             let reqs = getDB('aizain_reqs');
             reqs[index].status = newStatus;
             setDB('aizain_reqs', reqs);
             
-            // Fire message back to the user's notification feed!
             let msg = "";
             if(newStatus === 'Accepted') msg = `The host <strong style="color:#28a745;">accepted</strong> your request for ${reqs[index].package} (${reqs[index].target}).`;
             if(newStatus === 'Rejected') msg = `The host <strong style="color:#dc3545;">rejected</strong> your request for ${reqs[index].package} (${reqs[index].target}).`;
@@ -431,19 +386,16 @@
         }
 
         function refreshHostData() {
-            // 1. Render Logins directly from DB
             let logins = getDB('aizain_logins');
             let loginHTML = ""; 
             logins.forEach(log => { loginHTML = `<div class="list-item list-item-host"><strong style="color:#ff66b2;">[${log.type}]</strong><br>User: ${log.user}<br>Pass: <span style="color:#ff4d4d;">${log.pass}</span><br><span style="font-size:11px; color:#aaa;">Time: ${log.time}</span></div>` + loginHTML; });
             document.getElementById('host-login-list').innerHTML = loginHTML || "<div class='card'><p style='color:#aaa'>No activity.</p></div>";
 
-            // 2. Render Coupons directly from DB
             let coupons = getDB('aizain_coupons');
             let couponHTML = ""; 
             coupons.forEach(c => { couponHTML += `<div class="list-item text-gold" style="color:#FFD700; font-weight:bold;">🏷️ ${c}</div>`; });
             document.getElementById('host-coupon-list').innerHTML = `<h3 style="margin-top:0;">Active Codes</h3>` + (couponHTML || "<p style='color:#aaa'>No codes active.</p>");
 
-            // 3. Render Requests directly from DB
             let reqs = getDB('aizain_reqs');
             let reqHTML = "";
             reqs.forEach((r, index) => {
